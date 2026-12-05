@@ -32,13 +32,33 @@ else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentEle
   --shadow:0 1px 1px rgba(30,50,90,.06),0 8px 24px rgba(30,50,90,.10),0 28px 60px rgba(30,50,90,.12);
 }
 *{box-sizing:border-box;margin:0}
+
+/* Mengaktifkan scroll halus bawaan browser dengan akselerasi GPU */
 html{scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;min-height:100vh;overflow-x:hidden;transition:background .8s var(--ease),color .8s var(--ease)}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:background .8s var(--ease),color .8s var(--ease);
+  -webkit-font-smoothing:antialiased;
+}
+
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
 
-.liquid{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;transition:background .8s var(--ease),opacity .8s var(--ease)}
+/* Optimasi orb background agar tidak membebani render saat digulir */
+.liquid{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;transform:translateZ(0)}
+.orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.55;
+  transition:background .8s var(--ease),opacity .8s var(--ease);
+  will-change:transform;
+}
 [data-theme="light"] .orb{opacity:.7}
 .o1{width:52vmax;height:52vmax;background:var(--orb1);top:-18%;left:-12%;animation:f1 56s ease-in-out infinite alternate}
 .o2{width:44vmax;height:44vmax;background:var(--orb2);bottom:-20%;right:-10%;animation:f2 68s ease-in-out infinite alternate}
@@ -49,12 +69,14 @@ a{color:inherit;text-decoration:none}
 
 .glass{
   background:linear-gradient(135deg,var(--glass-strong),var(--glass));
-  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
   border:1px solid var(--edge);border-top-color:var(--hi);border-left-color:var(--hi);
   border-radius:28px;
   box-shadow:var(--shadow),inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--edge);
   position:relative;
-  transition:transform .7s var(--ease),box-shadow .7s var(--ease),background .8s var(--ease),border-color .8s var(--ease);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .8s var(--ease),border-color .8s var(--ease);
+  transform:translateZ(0); /* Memaksa hardware acceleration agar scroll tidak patah-patah */
 }
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:radial-gradient(120% 60% at 15% 0%,rgba(255,255,255,.16),transparent 55%);opacity:.7}
@@ -73,7 +95,7 @@ nav .glass{display:flex;align-items:center;justify-content:space-between;padding
 .links{display:flex;gap:4px;align-items:center}
 .links a{padding:8px 14px;border-radius:999px;font-size:.9rem;color:var(--muted);transition:color .5s var(--ease),background .5s var(--ease)}
 .links a:hover{color:var(--text);background:var(--glass)}
-.tbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--edge);border-top-color:var(--hi);background:var(--glass-strong);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:transform .7s var(--ease),background .8s var(--ease)}
+.tbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--edge);border-top-color:var(--hi);background:var(--glass-strong);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:transform .5s var(--ease),background .8s var(--ease)}
 .tbtn:hover{transform:rotate(30deg) scale(1.1)}
 .tbtn:active{transform:scale(.92)}
 .tbtn svg{width:20px;height:20px}
@@ -96,16 +118,16 @@ h1{font-size:clamp(2.2rem,6.4vw,4.2rem);line-height:1.05;font-weight:800;letter-
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.92rem;cursor:pointer;
   background:var(--glass-strong);border:1px solid var(--edge);border-top-color:var(--hi);color:var(--text);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  transition:transform .7s var(--ease),box-shadow .7s var(--ease),background .8s var(--ease)}
-.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 28px rgba(60,140,255,.25)}
-.btn:active{transform:scale(.96);transition-duration:.2s}
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .8s var(--ease)}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 20px rgba(60,140,255,.2)}
+.btn:active{transform:scale(.96)}
 .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
 .btn svg{width:18px;height:18px;flex:none}
 
 .ach-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
 .ach{padding:24px;display:flex;gap:18px;align-items:flex-start}
-.ach:hover{transform:translateY(-6px) scale(1.012)}
+.ach:hover{transform:translateY(-4px)}
 .medal{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;
   background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(60,120,255,.3)}
 .medal svg{width:26px;height:26px}
@@ -115,16 +137,16 @@ h1{font-size:clamp(2.2rem,6.4vw,4.2rem);line-height:1.05;font-weight:800;letter-
 
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .chip{padding:9px 18px;border-radius:999px;border:1px solid var(--edge);border-top-color:var(--hi);background:var(--glass);color:var(--muted);font:600 .86rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;
-  transition:transform .7s var(--ease),color .6s var(--ease),background .6s var(--ease)}
-.chip:hover{transform:translateY(-2px) scale(1.05);color:var(--text)}
-.chip:active{transform:scale(.95);transition-duration:.1s}
+  transition:transform .4s var(--ease),color .4s var(--ease),background .4s var(--ease)}
+.chip:hover{transform:translateY(-1px) scale(1.02);color:var(--text)}
+.chip:active{transform:scale(.95)}
 .chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:20px}
 .card{padding:14px;display:flex;flex-direction:column;gap:14px}
-.card:hover{transform:translateY(-8px) scale(1.015)}
+.card:hover{transform:translateY(-4px)}
 .card.hide{display:none}
-.card.pop{animation:pop .45s var(--ease) backwards}
-@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+.card.pop{animation:pop .35s var(--ease) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
 
 .shot{aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--glass);border:1px solid var(--edge)}
 .shot img,.shot svg{width:100%;height:100%;object-fit:cover;display:block}
@@ -138,7 +160,7 @@ h1{font-size:clamp(2.2rem,6.4vw,4.2rem);line-height:1.05;font-weight:800;letter-
 .actions .btn{padding:9px 16px;font-size:.84rem}
 
 .repo{padding:22px;display:flex;flex-direction:column;gap:10px}
-.repo:hover{transform:translateY(-6px) scale(1.015)}
+.repo:hover{transform:translateY(-4px)}
 .repo h3{font-size:1.02rem;word-break:break-word}
 .repo p{color:var(--muted);font-size:.9rem;flex:1}
 .meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:.78rem;color:var(--muted)}
@@ -346,7 +368,6 @@ function applyFilter(cat) {
 
 const reposEl = document.getElementById('repos');
 
-/* Timeout 8 detik supaya skeleton tidak menggantung saat koneksi lambat. */
 async function fetchJSON(url, ms = 8000) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
@@ -383,7 +404,6 @@ async function loadRepos() {
       return;
     }
 
-    /* Render daftar dulu. Badge APK menyusul, jadi daftar tidak menunggu 6 request release. */
     reposEl.innerHTML = repos.map((r, i) => `
       <article class="repo glass">
         <h3 class="mono"><a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a></h3>
