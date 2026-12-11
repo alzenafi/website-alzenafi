@@ -1,0 +1,202 @@
+/* ==========================================================
+   styles.css — semua tampilan website
+   Warna utama ada di :root. Tata letak diatur per bagian.
+   ========================================================== */
+
+/* --- Warna & tema --- */
+:root{
+  --bg:#070b14; --text:#e8f0fb; --muted:#97a6bf;
+  --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.11);
+  --hi:rgba(255,255,255,.38); --edge:rgba(255,255,255,.08);
+  --accent:#5cd6ff; --accent2:#7a8cff;
+  --orb1:#1b6dff; --orb2:#12c6d6; --orb3:#6b4dff;
+  --shadow:0 1px 1px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.28),0 28px 60px rgba(0,0,0,.30);
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+[data-theme="light"]{
+  --bg:#eef2f8; --text:#0e1726; --muted:#4a586e;
+  --glass:rgba(255,255,255,.55); --glass-strong:rgba(255,255,255,.75);
+  --hi:rgba(255,255,255,.95); --edge:rgba(20,40,80,.08);
+  --accent:#0a6cd9; --accent2:#4b4fe0;
+  --orb1:#8cc4ff; --orb2:#9fe8f0; --orb3:#c4b5ff;
+  --shadow:0 1px 1px rgba(30,50,90,.06),0 8px 24px rgba(30,50,90,.10),0 28px 60px rgba(30,50,90,.12);
+}
+*{box-sizing:border-box;margin:0}
+
+/* Mengaktifkan scroll halus bawaan browser dengan akselerasi GPU */
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:background .8s var(--ease),color .8s var(--ease);
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+
+/* Optimasi orb background agar tidak membebani render saat digulir */
+.liquid{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;transform:translateZ(0)}
+.orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.55;
+  transition:background .8s var(--ease),opacity .8s var(--ease);
+  will-change:transform;
+}
+[data-theme="light"] .orb{opacity:.7}
+.o1{width:52vmax;height:52vmax;background:var(--orb1);top:-18%;left:-12%;animation:f1 56s ease-in-out infinite alternate}
+.o2{width:44vmax;height:44vmax;background:var(--orb2);bottom:-20%;right:-10%;animation:f2 68s ease-in-out infinite alternate}
+.o3{width:34vmax;height:34vmax;background:var(--orb3);top:35%;left:42%;animation:f3 80s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate(18vmax,12vmax) scale(1.15) rotate(40deg);border-radius:46% 54% 60% 40%}}
+@keyframes f2{to{transform:translate(-16vmax,-10vmax) scale(.92);border-radius:58% 42% 44% 56%}}
+@keyframes f3{to{transform:translate(-20vmax,8vmax) scale(1.2);border-radius:40% 60% 52% 48%}}
+
+.glass{
+  background:linear-gradient(135deg,var(--glass-strong),var(--glass));
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid var(--edge);border-top-color:var(--hi);border-left-color:var(--hi);
+  border-radius:28px;
+  box-shadow:var(--shadow),inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--edge);
+  position:relative;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .8s var(--ease),border-color .8s var(--ease);
+  transform:translateZ(0); /* Memaksa hardware acceleration agar scroll tidak patah-patah */
+}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 60% at 15% 0%,rgba(255,255,255,.16),transparent 55%);opacity:.7}
+[data-theme="light"] .glass::before{opacity:.9}
+@supports not (backdrop-filter:blur(1px)){.glass{background:var(--bg)}}
+
+.wrap{width:min(1080px,92%);margin-inline:auto}
+section{padding:clamp(40px,7vw,84px) 0;scroll-margin-top:86px}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--muted);max-width:60ch;margin-bottom:28px}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* --- Navigasi --- */
+nav{position:sticky;top:12px;z-index:50;margin-top:12px}
+nav .glass{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 22px;border-radius:999px}
+.brand{font-weight:800;letter-spacing:-.02em}
+.links{display:flex;gap:4px;align-items:center}
+.links a{padding:8px 14px;border-radius:999px;font-size:.9rem;color:var(--muted);transition:color .5s var(--ease),background .5s var(--ease)}
+.links a:hover{color:var(--text);background:var(--glass)}
+.tbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--edge);border-top-color:var(--hi);background:var(--glass-strong);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:transform .5s var(--ease),background .8s var(--ease)}
+.tbtn:hover{transform:rotate(30deg) scale(1.1)}
+.tbtn:active{transform:scale(.92)}
+.tbtn svg{width:20px;height:20px}
+.sun{display:none}[data-theme="light"] .sun{display:block}[data-theme="light"] .moon{display:none}
+
+/* --- Hero --- */
+.hero{padding:clamp(48px,9vw,110px) 0 30px}
+.hero .glass{padding:clamp(28px,5vw,60px);display:flex;gap:clamp(24px,5vw,56px);align-items:center;flex-wrap:wrap-reverse}
+.hero .txt{flex:1 1 360px;min-width:0}
+.avatar{flex:0 0 auto;width:clamp(130px,22vw,200px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin-inline:auto;
+  padding:5px;background:linear-gradient(135deg,var(--hi),var(--glass));border:1px solid var(--edge);box-shadow:var(--shadow)}
+.avatar>*{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;padding:6px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);margin-bottom:20px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc97;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.6)}70%,100%{box-shadow:0 0 0 9px rgba(61,220,151,0)}}
+h1{font-size:clamp(2.2rem,6.4vw,4.2rem);line-height:1.05;font-weight:800;letter-spacing:-.035em;margin-bottom:10px;
+  background:linear-gradient(120deg,var(--text) 30%,var(--accent) 75%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.handle{color:var(--accent);margin-bottom:14px}
+.loc{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.bio{max-width:58ch;color:var(--muted);font-size:1.05rem;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.92rem;cursor:pointer;
+  background:var(--glass-strong);border:1px solid var(--edge);border-top-color:var(--hi);color:var(--text);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .8s var(--ease)}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 20px rgba(60,140,255,.2)}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* --- Prestasi --- */
+.ach-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.ach{padding:24px;display:flex;gap:18px;align-items:flex-start}
+.ach:hover{transform:translateY(-4px)}
+.medal{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(60,120,255,.3)}
+.medal svg{width:26px;height:26px}
+.ach h3{font-size:1.05rem;line-height:1.35;letter-spacing:-.01em}
+.ach p{color:var(--muted);font-size:.92rem}
+.ach .yr{font-size:.75rem;color:var(--accent)}
+
+/* --- Proyek --- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{padding:9px 18px;border-radius:999px;border:1px solid var(--edge);border-top-color:var(--hi);background:var(--glass);color:var(--muted);font:600 .86rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;
+  transition:transform .4s var(--ease),color .4s var(--ease),background .4s var(--ease)}
+.chip:hover{transform:translateY(-1px) scale(1.02);color:var(--text)}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:20px}
+.card{padding:14px;display:flex;flex-direction:column;gap:14px}
+.card:hover{transform:translateY(-4px)}
+.card.hide{display:none}
+.card.pop{animation:pop .35s var(--ease) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+
+.shot{aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--glass);border:1px solid var(--edge)}
+.shot img,.shot svg{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:2px 8px 8px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cat{font-size:.75rem;color:var(--accent)}
+.card h3{font-size:1.15rem;line-height:1.3;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.72rem;padding:3px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--edge)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.actions .btn{padding:9px 16px;font-size:.84rem}
+
+/* --- Paket layanan --- */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:stretch}
+.plan{padding:clamp(24px,3.4vw,34px);display:flex;flex-direction:column;gap:16px}
+.plan:hover{transform:translateY(-4px)}
+.plan .badge{align-self:flex-start;font-size:.72rem;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);color:var(--accent)}
+.plan h3{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2}
+.plan .tagline{color:var(--muted);font-size:.95rem}
+.plan .price{font-size:clamp(1.7rem,4vw,2.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.plan .price small{display:block;font:400 .78rem 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:0;margin-top:4px}
+.plan ul{list-style:none;padding:0;display:grid;gap:9px;font-size:.92rem}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li::before{content:"✓";flex:none;color:var(--accent);font-weight:800;line-height:1.5}
+.plan-meta{border-top:1px solid var(--edge);padding-top:10px;display:grid;gap:4px}
+.meta-row{display:flex;justify-content:space-between;gap:12px;font-size:.85rem}
+.meta-row span{color:var(--muted)}
+.meta-row strong{font-weight:600;text-align:right}
+.plan .foot{margin-top:auto;padding-top:6px}
+.plan .foot .btn{width:100%;justify-content:center}
+.note{color:var(--muted);font-size:.85rem;margin-top:18px}
+.btn.wa{background:#25d366;color:#04281c;border-color:transparent;font-weight:700}
+.btn.wa:hover{box-shadow:0 8px 20px rgba(37,211,102,.28)}
+
+/* --- Repositori GitHub --- */
+.repo{padding:22px;display:flex;flex-direction:column;gap:10px}
+.repo:hover{transform:translateY(-4px)}
+.repo h3{font-size:1.02rem;word-break:break-word}
+.repo p{color:var(--muted);font-size:.9rem;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:.78rem;color:var(--muted)}
+.lang::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:6px}
+.apk{background:linear-gradient(135deg,#3ddc97,#12b886);color:#04281c;font-weight:700;padding:3px 11px;border-radius:999px}
+.state{padding:26px;text-align:center;color:var(--muted);grid-column:1/-1}
+.skel{height:150px;border-radius:28px;background:linear-gradient(100deg,var(--glass) 30%,var(--glass-strong) 50%,var(--glass) 70%);background-size:200% 100%;animation:sh 1.6s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* --- Footer --- */
+footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:.85rem}
+
+/* --- Responsif & aksesibilitas --- */
+@media(max-width:700px){.links a.opt{display:none}nav .glass{padding-left:18px}}
+@media(max-width:520px){
+  nav .glass{padding:8px 8px 8px 14px}
+  .brand{font-size:.9rem}
+  .links{gap:0}
+  .links a{padding:7px 8px;font-size:.82rem}
+  .tbtn{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
