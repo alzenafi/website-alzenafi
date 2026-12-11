@@ -84,7 +84,7 @@ a{color:inherit;text-decoration:none}
 @supports not (backdrop-filter:blur(1px)){.glass{background:var(--bg)}}
 
 .wrap{width:min(1080px,92%);margin-inline:auto}
-section{padding:clamp(40px,7vw,84px) 0}
+section{padding:clamp(40px,7vw,84px) 0;scroll-margin-top:86px}
 h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
 .sub{color:var(--muted);max-width:60ch;margin-bottom:28px}
 .mono{font-family:'JetBrains Mono',monospace}
@@ -159,6 +159,27 @@ h1{font-size:clamp(2.2rem,6.4vw,4.2rem);line-height:1.05;font-weight:800;letter-
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .actions .btn{padding:9px 16px;font-size:.84rem}
 
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:stretch}
+.plan{padding:clamp(24px,3.4vw,34px);display:flex;flex-direction:column;gap:16px}
+.plan:hover{transform:translateY(-4px)}
+.plan .badge{align-self:flex-start;font-size:.72rem;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);color:var(--accent)}
+.plan h3{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2}
+.plan .tagline{color:var(--muted);font-size:.95rem}
+.plan .price{font-size:clamp(1.7rem,4vw,2.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.plan .price small{display:block;font:400 .78rem 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:0;margin-top:4px}
+.plan ul{list-style:none;padding:0;display:grid;gap:9px;font-size:.92rem}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li::before{content:"✓";flex:none;color:var(--accent);font-weight:800;line-height:1.5}
+.plan-meta{border-top:1px solid var(--edge);padding-top:10px;display:grid;gap:4px}
+.meta-row{display:flex;justify-content:space-between;gap:12px;font-size:.85rem}
+.meta-row span{color:var(--muted)}
+.meta-row strong{font-weight:600;text-align:right}
+.plan .foot{margin-top:auto;padding-top:6px}
+.plan .foot .btn{width:100%;justify-content:center}
+.note{color:var(--muted);font-size:.85rem;margin-top:18px}
+.btn.wa{background:#25d366;color:#04281c;border-color:transparent;font-weight:700}
+.btn.wa:hover{box-shadow:0 8px 20px rgba(37,211,102,.28)}
+
 .repo{padding:22px;display:flex;flex-direction:column;gap:10px}
 .repo:hover{transform:translateY(-4px)}
 .repo h3{font-size:1.02rem;word-break:break-word}
@@ -173,10 +194,20 @@ h1{font-size:clamp(2.2rem,6.4vw,4.2rem);line-height:1.05;font-weight:800;letter-
 footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:.85rem}
 
 @media(max-width:700px){.links a.opt{display:none}nav .glass{padding-left:18px}}
+@media(max-width:520px){
+  nav .glass{padding:8px 8px 8px 14px}
+  .brand{font-size:.9rem}
+  .links{gap:0}
+  .links a{padding:7px 8px;font-size:.82rem}
+  .tbtn{width:38px;height:38px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.87 9.87 0 0 0 4.74 1.21c5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.05-.2-.31a8.2 8.2 0 1 1 6.97 3.87Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.08 0 1.23.9 2.41 1.02 2.58.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29Z"/></symbol>
+</svg>
 <div class="liquid" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
 
 <nav><div class="wrap"><div class="glass">
@@ -184,6 +215,7 @@ footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:.85rem
   <div class="links">
     <a href="#prestasi" class="opt">Prestasi</a>
     <a href="#proyek">Proyek</a>
+    <a href="#paket">Paket</a>
     <a href="#github" class="opt">GitHub</a>
     <a href="#kontak">Kontak</a>
     <button class="tbtn" id="themeBtn" aria-label="Ganti tema terang/gelap">
@@ -203,6 +235,7 @@ footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:.85rem
     <p class="bio">Berdomisili di Depok. Saat ini aktif mengeksplorasi pengembangan perangkat IoT, dan coding untuk membangun solusi teknologi yang bermanfaat dan membantu sesama.</p>
     <div class="cta">
       <a class="btn primary" href="#proyek">Lihat proyek</a>
+      <a class="btn wa" data-wa><svg><use href="#ico-wa"/></svg>WhatsApp</a>
       <a class="btn" data-link="instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram</a>
       <a class="btn" data-link="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
       <a class="btn" data-link="github" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
@@ -265,6 +298,52 @@ footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:.85rem
   <div class="grid" id="projects"></div>
 </div></section>
 
+<section id="paket"><div class="wrap">
+  <h2>Paket Layanan</h2>
+  <p class="sub">Mau punya website sendiri tanpa ribet mikirin teknisnya? Ini paket dari ALZJASA. Dua-duanya sudah termasuk desain, setup, dan file siap online.</p>
+  <!-- Ganti harga, estimasi, dan teks fitur langsung di kartu di bawah ini. -->
+  <div class="plans">
+
+    <article class="plan glass">
+      <span class="badge">Untuk personal</span>
+      <h3>Paket Portofolio</h3>
+      <p class="tagline">Buat pelajar, mahasiswa, kreator, atau freelancer yang mau punya halaman profil dan karya sendiri.</p>
+      <ul>
+        <li>Profil singkat: foto, bio, dan kontak</li>
+        <li>Daftar proyek/karya yang gampang diubah</li>
+        <li>Tombol kontak langsung ke WhatsApp</li>
+        <li>Rapi dibuka di HP maupun desktop</li>
+      </ul>
+      <p class="price">Mulai Rp 250.000<small>menyesuaikan jumlah halaman &amp; fitur</small></p>
+      <div class="plan-meta">
+        <div class="meta-row"><span>Estimasi pengerjaan</span><strong>± 3–5 hari kerja</strong></div>
+        <div class="meta-row"><span>Revisi</span><strong>Gratis revisi minor 2x</strong></div>
+      </div>
+      <div class="foot"><a class="btn wa" data-wa="Paket Portofolio"><svg><use href="#ico-wa"/></svg>Pilih Paket via WA</a></div>
+    </article>
+
+    <article class="plan glass">
+      <span class="badge">Untuk usaha</span>
+      <h3>Paket Usaha</h3>
+      <p class="tagline">Buat usaha yang mau dikenal lewat website. Bukan toko online dengan keranjang dan pembayaran otomatis — fokusnya memperkenalkan usaha dan mengarahkan pembeli ke WhatsApp.</p>
+      <ul>
+        <li>Profil usaha: cerita singkat, jam buka, dan lokasi</li>
+        <li>Daftar produk/jasa ringkas dengan foto</li>
+        <li>Tiap produk punya tombol pesan via WA</li>
+        <li>Pesan WA otomatis, tinggal kirim</li>
+      </ul>
+      <p class="price">Mulai Rp 600.000<small>menyesuaikan jumlah produk &amp; halaman</small></p>
+      <div class="plan-meta">
+        <div class="meta-row"><span>Estimasi pengerjaan</span><strong>± 7–10 hari kerja</strong></div>
+        <div class="meta-row"><span>Revisi</span><strong>Gratis revisi minor 2x</strong></div>
+      </div>
+      <div class="foot"><a class="btn wa" data-wa="Paket Usaha"><svg><use href="#ico-wa"/></svg>Pilih Paket via WA</a></div>
+    </article>
+
+  </div>
+  <p class="note">Harga belum termasuk domain dan hosting. Belum punya? Bisa saya bantu urus.</p>
+</div></section>
+
 <section id="github"><div class="wrap">
   <h2>Repositori GitHub terbaru</h2>
   <p class="sub">Diambil otomatis dari akun <span class="mono">@alzenafi</span>, diurutkan dari yang terakhir diperbarui.</p>
@@ -272,25 +351,38 @@ footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:.85rem
 </div></section>
 
 <section id="kontak"><div class="wrap"><div class="glass" style="padding:clamp(26px,5vw,48px);text-align:center">
-  <h2>Mari ngobrol</h2>
-  <p class="sub" style="margin-inline:auto">Punya ide game, perangkat IoT, atau proyek kecil yang ingin dikerjakan bersama? Kirim pesan.</p>
+  <h2>Mau ngobrol dulu?</h2>
+  <p class="sub" style="margin-inline:auto">Nggak harus langsung pilih paket. Tanya soal kebutuhan atau budget juga boleh — nanti saya bantu carikan yang paling masuk akal.</p>
   <div class="cta" style="justify-content:center">
-    <a class="btn primary" data-link="email">Kirim email</a>
+    <a class="btn wa" data-wa><svg><use href="#ico-wa"/></svg>Chat WhatsApp</a>
+    <a class="btn" data-link="email">Kirim email</a>
     <a class="btn" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
-    <a class="btn" data-link="github" target="_blank" rel="noopener">GitHub</a>
   </div>
+  <p class="note mono" style="margin-top:18px">ALZJASA · @alzenafi_ · Gratis revisi minor 2x</p>
 </div></div></section>
 </main>
 <footer>© <span id="yr"></span> Nafi Alzena Nugroho · Indonesia</footer>
 
 <script>
 const CONFIG = {
+  whatsapp:  '6281292279090',
   instagram: 'https://www.instagram.com/alzenafi_/',
   email:     'mailto:nafialzenanugroho@gmail.com',
   github:    'https://github.com/alzenafi',
   githubUser:'alzenafi'
 };
 document.querySelectorAll('[data-link]').forEach(a => a.href = CONFIG[a.dataset.link]);
+
+const WA_CHAT = 'Halo ALZJASA, saya mau tanya soal jasa pembuatan website.';
+document.querySelectorAll('[data-wa]').forEach(a => {
+  const plan = a.dataset.wa;
+  const msg = plan
+    ? `Halo ALZJASA, saya tertarik dengan ${plan}. Boleh minta info harga dan estimasi pengerjaannya?`
+    : WA_CHAT;
+  a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  a.target = '_blank';
+  a.rel = 'noopener';
+});
 
 const CATEGORIES = ['Semua','Game','Web','IoT','Mobile APK'];
 
