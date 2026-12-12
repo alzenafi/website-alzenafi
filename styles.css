@@ -4,23 +4,25 @@
    ========================================================== */
 
 /* --- Warna & tema --- */
+/* --- Warna & tema (Spider-Man Palette) --- */
 :root{
-  --bg:#070b14; --text:#e8f0fb; --muted:#97a6bf;
-  --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.11);
-  --hi:rgba(255,255,255,.38); --edge:rgba(255,255,255,.08);
-  --accent:#5cd6ff; --accent2:#7a8cff;
-  --orb1:#1b6dff; --orb2:#12c6d6; --orb3:#6b4dff;
-  --shadow:0 1px 1px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.28),0 28px 60px rgba(0,0,0,.30);
+  --bg:#141316; --text:#F5F4F0; --muted:#a8abb2;
+  --glass:rgba(44,46,51,.55); --glass-strong:rgba(44,46,51,.80);
+  --hi:rgba(245,244,240,.22); --edge:rgba(245,244,240,.10);
+  --accent:#E94538; --accent2:#2374C6;
+  --orb1:#E94538; --orb2:#2374C6; --orb3:#75403C;
+  --shadow:0 1px 1px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.40),0 28px 60px rgba(0,0,0,.45);
   --ease:cubic-bezier(0.16,1,0.3,1);
 }
 [data-theme="light"]{
-  --bg:#eef2f8; --text:#0e1726; --muted:#4a586e;
-  --glass:rgba(255,255,255,.55); --glass-strong:rgba(255,255,255,.75);
-  --hi:rgba(255,255,255,.95); --edge:rgba(20,40,80,.08);
-  --accent:#0a6cd9; --accent2:#4b4fe0;
-  --orb1:#8cc4ff; --orb2:#9fe8f0; --orb3:#c4b5ff;
-  --shadow:0 1px 1px rgba(30,50,90,.06),0 8px 24px rgba(30,50,90,.10),0 28px 60px rgba(30,50,90,.12);
+  --bg:#F5F4F0; --text:#141316; --muted:#575960;
+  --glass:rgba(255,255,255,.65); --glass-strong:rgba(255,255,255,.88);
+  --hi:rgba(255,255,255,.98); --edge:rgba(20,19,22,.10);
+  --accent:#E94538; --accent2:#2374C6;
+  --orb1:#E94538; --orb2:#2374C6; --orb3:#75403C;
+  --shadow:0 1px 1px rgba(20,19,22,.06),0 8px 24px rgba(20,19,22,.10),0 28px 60px rgba(20,19,22,.12);
 }
+
 *{box-sizing:border-box;margin:0}
 
 /* Mengaktifkan scroll halus bawaan browser dengan akselerasi GPU */
